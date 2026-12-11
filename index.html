@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive draft exploring how steam railways changed innovation, behaviour, and society in England.">
+  <title>Innovation on Rails | Interactive History Draft</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-shade"></div>
+      <div class="technical-grid" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">Steam, speed, and social change in England</p>
+        <h1 id="hero-title">INNOVATION<br><span>ON RAILS</span></h1>
+        <p class="hero-intro">Follow a locomotive through time. Discover what changed, how people adapted, and why the railway's impact was never the same for everyone.</p>
+        <button class="start-button" id="startButton" type="button">
+          <span>Start Innovation</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <p class="image-credit">Draft image: Timothy Hackworth locomotive drawing, Science Museum Group Collection.</p>
+
+      <div class="departure-train" id="departureTrain" aria-hidden="true">
+        <div class="departure-steam"><i></i><i></i><i></i></div>
+        <svg viewBox="0 0 720 190" role="presentation">
+          <g fill="none" stroke="currentColor" stroke-width="5">
+            <path d="M20 160H700" opacity=".35"/>
+            <path d="M45 75H210V140H45Z M55 62H200"/>
+            <path d="M240 65H425V140H240Z M250 52H415"/>
+            <path d="M455 140V45H550V140 M540 95H640Q675 95 675 130V140H550 M610 95V48H630V25H655V95"/>
+            <path d="M675 140L705 160H660 M215 140H235 M430 140H450"/>
+            <circle cx="85" cy="145" r="27"/><circle cx="175" cy="145" r="27"/>
+            <circle cx="280" cy="145" r="27"/><circle cx="385" cy="145" r="27"/>
+            <circle cx="495" cy="145" r="32"/><circle cx="610" cy="145" r="38"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="journey" id="journey" aria-labelledby="sceneTitle" hidden>
+      <header class="journey-header">
+        <div class="journey-status">
+          <span id="sceneCounter">01 / 06</span>
+          <button class="text-button" id="sourcesButton" type="button">Sources</button>
+        </div>
+      </header>
+
+      <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+      <nav class="scene-dots" id="sceneDots" aria-label="Railway timeline"></nav>
+
+      <div class="story-shell">
+        <section class="scene-copy" aria-live="polite" aria-atomic="true">
+          <div class="scene-meta">
+            <span class="scene-year" id="sceneYear"></span>
+            <span class="scene-kicker" id="sceneKicker"></span>
+          </div>
+          <h2 id="sceneTitle" tabindex="-1"></h2>
+          <p class="scene-summary" id="sceneSummary"></p>
+
+          <div class="arrival-note" id="arrivalNote" hidden>
+            <span>Destination reached</span>
+            <strong>Impact summary unlocked</strong>
+          </div>
+
+          <div class="final-impacts" id="finalImpacts" hidden>
+            <article><span>01</span><h3>Society</h3><p>Mobility and leisure expanded, while class continued to shape comfort and access.</p></article>
+            <article><span>02</span><h3>Economy</h3><p>Freight, trade, and investment grew; speculation also created serious financial risks.</p></article>
+            <article><span>03</span><h3>Work &amp; Safety</h3><p>Railways created jobs but exposed workers and passengers to new dangers.</p></article>
+            <article><span>04</span><h3>Cities &amp; Housing</h3><p>Railway towns and suburbs grew, while demolition displaced existing communities.</p></article>
+            <article><span>05</span><h3>Government &amp; Law</h3><p>Parliament increasingly regulated fares, safety, land, and railway operations.</p></article>
+            <article><span>06</span><h3>Culture &amp; Daily Life</h3><p>Timetables, news, food, tourism, and national connections changed everyday routines.</p></article>
+          </div>
+        </section>
+
+        <aside class="part-panel" id="partPanel" aria-live="polite">
+          <p class="panel-label">Interactive carriage notes</p>
+          <div class="panel-icon" id="panelIcon" aria-hidden="true">↗</div>
+          <h3 id="panelTitle">Explore the train</h3>
+          <div id="panelText">
+            <p>Hover over or select a train section.</p>
+            <p class="panel-guide"><strong>Tail:</strong> Impact<br><strong>Body:</strong> Shift in behavior + current environment for people<br><strong>Head:</strong> Innovation compared with before</p>
+          </div>
+          <p class="panel-footnote">Click a section to keep its note open.</p>
+        </aside>
+      </div>
+
+      <section class="train-stage" aria-label="Interactive train: tail for impact, body for behavior and current environment for people, head for innovation">
+        <div class="stage-caption">
+          <span id="movementLabel">Ready at the platform</span>
+        </div>
+        <div class="train-window">
+          <svg class="interactive-train" id="interactiveTrain" viewBox="0 0 1100 330" role="group" aria-label="Train information controls">
+            <g class="engine-steam" aria-hidden="true">
+              <circle cx="932" cy="55" r="18"/><circle cx="958" cy="34" r="25"/><circle cx="995" cy="18" r="32"/>
+            </g>
+
+            <g class="train-part" data-part="impact" tabindex="0" role="button" aria-label="Tail: Impact">
+              <rect class="hit-area" x="25" y="70" width="300" height="225"/>
+              <path class="part-fill" d="M50 120H290V235H50Z"/>
+              <path class="part-roof" d="M35 105Q170 82 305 105V122H35Z"/>
+              <path class="part-detail" d="M70 145H120V190H70Z M140 145H190V190H140Z M210 145H260V190H210Z"/>
+              <circle class="wheel" cx="95" cy="250" r="31"/><circle class="wheel" cx="250" cy="250" r="31"/>
+              <path class="part-line" d="M290 220H335"/>
+              <text class="part-name" x="170" y="307">TAIL · IMPACT</text>
+            </g>
+
+            <g class="train-part" data-part="state" tabindex="0" role="button" aria-label="Body: Shift in behavior and current environment for people">
+              <rect class="hit-area" x="330" y="65" width="370" height="230"/>
+              <path class="part-fill" d="M350 112H665V235H350Z"/>
+              <path class="part-roof" d="M335 96Q507 70 680 96V115H335Z"/>
+              <path class="part-detail" d="M375 140H435V188H375Z M455 140H515V188H455Z M535 140H595V188H535Z M620 140H650V235H620Z"/>
+              <circle class="wheel" cx="400" cy="250" r="31"/><circle class="wheel" cx="610" cy="250" r="31"/>
+              <path class="part-line" d="M665 220H710"/>
+              <text class="part-name" x="508" y="307">BODY · SHIFT + ENVIRONMENT</text>
+            </g>
+
+            <g class="train-part" data-part="innovation" tabindex="0" role="button" aria-label="Head: Innovation compared with before">
+              <rect class="hit-area" x="700" y="25" width="375" height="270"/>
+              <path class="part-fill" d="M720 70H830V235H720Z M815 140H975Q1010 140 1010 180V235H805V140Z"/>
+              <path class="part-roof" d="M705 55H845V75H705Z"/>
+              <path class="part-detail" d="M745 95H805V145H745Z M840 155H950V185H840Z"/>
+              <path class="part-fill" d="M900 140V75H920V45H955V75H945V140Z M850 140V105H875V85H900V140Z"/>
+              <path class="part-line" d="M1010 220L1060 260H1000 M700 220H720"/>
+              <circle class="lamp" cx="1005" cy="155" r="12"/>
+              <circle class="wheel" cx="765" cy="250" r="39"/><circle class="wheel" cx="880" cy="250" r="44"/><circle class="wheel" cx="980" cy="250" r="36"/>
+              <text class="part-name" x="885" y="317">HEAD · INNOVATION</text>
+            </g>
+          </svg>
+        </div>
+        <div class="rail-bed" aria-hidden="true"><span></span></div>
+      </section>
+
+      <footer class="journey-controls">
+        <button class="control-button secondary" id="previousButton" type="button">← Previous</button>
+        <button class="control-button primary" id="nextButton" type="button">Next departure →</button>
+      </footer>
+    </section>
+  </main>
+
+  <div class="train-tooltip" id="trainTooltip" role="tooltip" hidden></div>
+
+  <dialog class="sources-dialog" id="sourcesDialog" aria-labelledby="sourcesTitle">
+    <div class="dialog-header">
+      <div><p class="eyebrow">Draft evidence base</p><h2 id="sourcesTitle">Sources &amp; Image Credits</h2></div>
+      <button class="dialog-close" id="closeSources" type="button" aria-label="Close sources">×</button>
+    </div>
+    <p class="dialog-intro">These are research leads for the full project. Chicago-style notes and precise quotations will be integrated in a later draft.</p>
+    <ol class="source-list">
+      <li><a href="https://collection.sciencemuseumgroup.org.uk/documents/aa110118298/drawing-of-st-petersburg-railway-locomotive" target="_blank" rel="noreferrer">Science Museum Group — Drawing of St. Petersburg Railway Locomotive</a></li>
+      <li><a href="https://www.gutenberg.org/ebooks/42517" target="_blank" rel="noreferrer">Rupert Sargent Holland — Historic Inventions</a></li>
+      <li><a href="https://archive.org/details/railwaystheirri01ritcgoog" target="_blank" rel="noreferrer">Robert Ritchie — Railways; Their Rise, Progress, and Construction (1846)</a></li>
+      <li><a href="https://www.parliament.uk/about/living-heritage/transformingsociety/transportcomms/roadsrail/kent-case-study/introduction/railways-in-early-nineteenth-century-britain/" target="_blank" rel="noreferrer">UK Parliament — Railways in Early Nineteenth Century Britain</a></li>
+      <li><a href="https://www.stage.bbc.co.uk/history/british/victorians/speed_01.shtml" target="_blank" rel="noreferrer">BBC History — All Change in the Victorian Age (existing project reference)</a></li>
+      <li><a href="https://libertystreeteconomics.newyorkfed.org/2015/06/crisis-chronicles-railway-mania-the-hungry-forties-and-the-commercial-crisis-of-1847/" target="_blank" rel="noreferrer">Narron and Morgan — Railway Mania and the Commercial Crisis of 1847</a></li>
+      <li><a href="https://www.gutenberg.org/ebooks/13271" target="_blank" rel="noreferrer">Samuel Sidney — Rides on Railways (1851)</a></li>
+      <li><a href="https://hansard.parliament.uk/Lords/1861-03-11/debates/63659167-90d5-44b8-8d20-5f5b65b22a89/MetropolitanRailwayBills%E2%80%94DisplacementOfPopulation" target="_blank" rel="noreferrer">Hansard — Displacement of Population (1861)</a></li>
+      <li><a href="https://www.railwaysarchive.co.uk/documents/BoT_Harrow1840.pdf" target="_blank" rel="noreferrer">Sir Frederic Smith — Harrow Railway Accident Report (1840)</a></li>
+      <li><a href="https://historicengland.org.uk/whats-new/research/exploring-new-shildon-englands-first-modern-railway-town" target="_blank" rel="noreferrer">Historic England — Exploring New Shildon</a></li>
+    </ol>
+    <p class="license-note">The opening image uses the project's existing Hackworth drawing. Verify the exact collection record and CC BY-NC-SA 4.0 attribution before publication.</p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
